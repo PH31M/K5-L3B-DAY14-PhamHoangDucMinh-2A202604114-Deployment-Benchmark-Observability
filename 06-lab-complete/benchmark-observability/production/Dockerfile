@@ -26,6 +26,9 @@ RUN chown -R agent:agent /app
 USER agent
 
 ENV PATH=/home/agent/.local/bin:$PATH
+# User `agent` có home là /app → user site mặc định là /app/.local, không phải nơi đã copy package.
+# Thiếu dòng này container crash: ModuleNotFoundError: No module named 'uvicorn'
+ENV PYTHONUSERBASE=/home/agent/.local
 ENV PYTHONPATH=/app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
